@@ -1,0 +1,17 @@
+node_modules
+target
+dist
+.DS_Store
+*.log
+.idea
+.vscode
+*.class
+*.jar
+*.iml
+*.ipr
+*.iws
+.mvn
+mvnw
+mvnw.cmd
+.env
+.env.local

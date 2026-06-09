@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.article.backend.mapper.ArticleMapper">
+
+    <resultMap id="ArticleMap" type="com.article.backend.entity.Article">
+        <id column="id" property="id"/>
+        <result column="title" property="title"/>
+        <result column="content" property="content"/>
+        <result column="summary" property="summary"/>
+        <result column="cover_image" property="coverImage"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="author" property="author"/>
+        <result column="status" property="status"/>
+        <result column="view_count" property="viewCount"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+        <result column="published_at" property="publishedAt"/>
+        <result column="category_name" property="categoryName"/>
+    </resultMap>
+
+    <select id="selectArticlePage" resultMap="ArticleMap">
+        SELECT a.*, c.name as category_name
+        FROM article a
+        LEFT JOIN category c ON a.category_id = c.id
+        <where>
+            <if test="status != null">
+                AND a.status = #{status}
+            </if>
+            <if test="keyword != null and keyword != ''">
+                AND (a.title LIKE CONCAT('%', #{keyword}, '%') OR a.summary LIKE CONCAT('%', #{keyword}, '%'))
+            </if>
+            <if test="categoryId != null">
+                AND a.category_id = #{categoryId}
+            </if>
+        </where>
+        ORDER BY a.created_at DESC
+    </select>
+
+    <select id="selectArticleDetail" resultMap="ArticleMap">
+        SELECT a.*, c.name as category_name
+        FROM article a
+        LEFT JOIN category c ON a.category_id = c.id
+        WHERE a.id = #{id}
+    </select>
+
+    <insert id="insertArticleTag">
+        INSERT INTO article_tag (article_id, tag_id) VALUES
+        <foreach collection="tagIds" item="tagId" separator=",">
+            (#{articleId}, #{tagId})
+        </foreach>
+    </insert>
+
+    <delete id="deleteArticleTag">
+        DELETE FROM article_tag WHERE article_id = #{articleId}
+    </delete>
+
+</mapper>
