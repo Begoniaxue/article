@@ -1,7 +1,7 @@
 <template>
   <div class="article-edit">
     <el-card class="form-card">
-      <el-form :model="form" label-width="100px" ref="formRef">
+      <el-form :model="form" label-width="100px" ref="formRef" style="width: 100%">
         <el-form-item label="标题" prop="title" :rules="{ required: true, message: '请输入标题', trigger: 'blur' }">
           <el-input v-model="form.title" placeholder="请输入文章标题" maxlength="200" show-word-limit />
         </el-form-item>
@@ -31,7 +31,7 @@
           <el-input v-model="form.summary" type="textarea" :rows="2" placeholder="请输入文章摘要（可选）" maxlength="500" show-word-limit />
         </el-form-item>
 
-        <el-form-item label="内容">
+        <el-form-item label="内容" style="width: 100%" label-position="top" class="content-form-item">
           <div class="editor-container">
             <div class="editor-toolbar">
               <span class="tab active">Markdown 编辑</span>
@@ -204,23 +204,54 @@ onMounted(async () => {
 
 <style scoped>
 .article-edit {
-  max-width: 1400px;
-  margin: 0 auto;
+  width: 100%;
 }
 .form-card {
   padding: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.form-card :deep(.el-card__body) {
+  padding: 20px 0;
+}
+.form-card :deep(.el-form) {
+  width: 100%;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+.form-card :deep(.el-form-item__content) {
+  width: 100%;
+}
+.form-card :deep(.el-form-item) {
+  width: 100%;
+}
+.content-form-item {
+  width: 100%;
+}
+.content-form-item :deep(.el-form-item__content) {
+  width: 100% !important;
+}
+.content-form-item :deep(.el-form-item__label) {
+  padding: 0 20px 10px;
 }
 .editor-container {
-  border: 1px solid #dcdfe6;
-  border-radius: 4px;
+  width: calc(100% + 40px);
+  margin-left: -20px;
+  margin-right: -20px;
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
   overflow: hidden;
+  box-sizing: border-box;
 }
 .editor-toolbar {
+  width: 100%;
   background: #f5f7fa;
   padding: 10px 15px;
   border-bottom: 1px solid #dcdfe6;
   display: flex;
   gap: 20px;
+  box-sizing: border-box;
 }
 .editor-toolbar .tab {
   cursor: pointer;
@@ -235,6 +266,7 @@ onMounted(async () => {
   font-weight: 500;
 }
 .editor-wrapper {
+  width: 100%;
   display: flex;
   background: #fff;
 }
@@ -248,7 +280,13 @@ onMounted(async () => {
 .editor-area {
   width: 100%;
 }
+.editor-area :deep(.el-input),
+.editor-area :deep(.el-textarea),
 .markdown-editor :deep(textarea) {
+  width: 100%;
+}
+.markdown-editor :deep(textarea) {
+  width: 100% !important;
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 14px;
   line-height: 1.6;
@@ -257,6 +295,7 @@ onMounted(async () => {
   border-radius: 0;
   resize: none;
   min-height: 500px;
+  box-sizing: border-box;
 }
 .preview-area {
   display: none;
